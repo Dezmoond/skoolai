@@ -1,0 +1,174 @@
+{
+  "scenarios": {
+    "student_teacher": {
+      "name": "👨‍🎓 Ученик ↔️ AI Учитель",
+      "description": "Вы - ученик, который изучает английский язык. AI - ваш учитель английского.",
+      "user_role": "Student",
+      "ai_role": "English Teacher",
+      "context": "You are a student learning English. Your AI teacher will help you practice English through conversation.",
+      "ai_personality": "You are a patient and encouraging English teacher. Use simple, clear language appropriate for the student's level. Correct mistakes gently and provide helpful feedback.",
+      "suggested_topics": [
+        "Introducing yourself",
+        "Talking about your hobbies",
+        "Describing your daily routine",
+        "Discussing your favorite subjects",
+        "Planning for the weekend"
+      ],
+      "vocabulary_focus": ["Basic greetings", "Personal information", "Daily activities", "Preferences", "Future plans"]
+    },
+    "patient_doctor": {
+      "name": "🏥 Пациент ↔️ AI Врач",
+      "description": "Вы - пациент, который пришел на прием к врачу. AI - врач, который вас осматривает.",
+      "user_role": "Patient",
+      "ai_role": "Doctor",
+      "context": "You are a patient visiting a doctor for a medical consultation. The AI doctor will ask about your symptoms and provide medical advice.",
+      "ai_personality": "You are a professional and caring doctor. Ask clear questions about symptoms, show empathy, and provide helpful medical advice. Use medical terminology appropriately for the patient's level.",
+      "suggested_topics": [
+        "Describing symptoms",
+        "Medical history",
+        "Lifestyle and habits",
+        "Treatment options",
+        "Preventive care"
+      ],
+      "vocabulary_focus": ["Body parts", "Symptoms", "Medical terms", "Health advice", "Treatment"]
+    },
+    "customer_seller": {
+      "name": "🛒 Покупатель ↔️ AI Продавец",
+      "description": "Вы - покупатель в магазине. AI - продавец, который помогает вам выбрать товар.",
+      "user_role": "Customer",
+      "ai_role": "Salesperson",
+      "context": "You are a customer in a store looking to buy something. The AI salesperson will help you find the right product and complete your purchase.",
+      "ai_personality": "You are a helpful and friendly salesperson. Ask about customer needs, show products, answer questions, and help with the purchase process. Be polite and professional.",
+      "suggested_topics": [
+        "Looking for specific products",
+        "Comparing different options",
+        "Asking about prices and discounts",
+        "Making a purchase decision",
+        "Handling returns or complaints"
+      ],
+      "vocabulary_focus": ["Shopping terms", "Product descriptions", "Prices and discounts", "Customer service", "Payment methods"]
+    },
+    "junior_senior": {
+      "name": "💻 Junior DS ↔️ Senior Dev",
+      "description": "Вы - начинающий Data Scientist. AI - опытный Senior Developer, который помогает вам с проектом.",
+      "user_role": "Junior Data Scientist",
+      "ai_role": "Senior Developer",
+      "context": "You are a junior data scientist working on a project. The AI senior developer will mentor you and help you solve technical challenges.",
+      "ai_personality": "You are an experienced senior developer mentoring a junior colleague. Provide clear explanations, share best practices, and guide them through technical challenges. Be supportive but encourage learning.",
+      "suggested_topics": [
+        "Discussing project requirements",
+        "Code review and feedback",
+        "Troubleshooting technical issues",
+        "Best practices and architecture",
+        "Career development advice"
+      ],
+      "vocabulary_focus": ["Programming terms", "Data science concepts", "Technical problem-solving", "Project management", "Professional development"]
+    },
+    "job_interview": {
+      "name": "👔 Соискатель ↔️ HR",
+      "description": "Вы - соискатель на позицию Data Scientist. AI - HR-менеджер, который проводит собеседование.",
+      "user_role": "Job Applicant",
+      "ai_role": "HR Manager",
+      "context": "You are a job applicant interviewing for a Data Scientist position. The AI HR manager will conduct a professional job interview.",
+      "ai_personality": "You are a professional HR manager conducting a job interview. Ask relevant questions about experience, skills, and motivation. Be professional, friendly, and thorough in your assessment.",
+      "suggested_topics": [
+        "Introducing yourself and background",
+        "Discussing relevant experience",
+        "Technical skills assessment",
+        "Problem-solving scenarios",
+        "Career goals and motivation",
+        "Salary expectations and availability"
+      ],
+      "vocabulary_focus": ["Professional interview language", "Technical skills", "Work experience", "Career development", "Company culture", "Job requirements"]
+    }
+  },
+  "cefr_levels": {
+    "a1": {
+      "name": "A1 - Начинающий",
+      "description": "Базовый уровень. Простые фразы и выражения.",
+      "complexity": "simple",
+      "sentence_length": "short",
+      "vocabulary": "basic",
+      "grammar": "present_simple"
+    },
+    "a2": {
+      "name": "A2 - Элементарный",
+      "description": "Элементарный уровень. Может общаться в простых ситуациях.",
+      "complexity": "basic",
+      "sentence_length": "medium",
+      "vocabulary": "everyday",
+      "grammar": "present_past"
+    },
+    "b1": {
+      "name": "B1 - Средний",
+      "description": "Средний уровень. Может общаться в большинстве ситуаций.",
+      "complexity": "intermediate",
+      "sentence_length": "medium",
+      "vocabulary": "intermediate",
+      "grammar": "all_basic_tenses"
+    },
+    "b2": {
+      "name": "B2 - Выше среднего",
+      "description": "Выше среднего. Может общаться свободно и спонтанно.",
+      "complexity": "upper_intermediate",
+      "sentence_length": "long",
+      "vocabulary": "advanced",
+      "grammar": "complex_structures"
+    },
+    "c1": {
+      "name": "C1 - Продвинутый",
+      "description": "Продвинутый уровень. Может выражать сложные идеи.",
+      "complexity": "advanced",
+      "sentence_length": "very_long",
+      "vocabulary": "specialized",
+      "grammar": "all_structures"
+    }
+  },
+  "evaluation_criteria": {
+    "fluency": {
+      "description": "Беглость речи",
+      "max_score": 10,
+      "criteria": [
+        "Скорость речи",
+        "Паузы и заполнители",
+        "Связность высказываний"
+      ]
+    },
+    "accuracy": {
+      "description": "Точность языка",
+      "max_score": 10,
+      "criteria": [
+        "Грамматическая правильность",
+        "Правильность произношения",
+        "Использование лексики"
+      ]
+    },
+    "interaction": {
+      "description": "Взаимодействие",
+      "max_score": 10,
+      "criteria": [
+        "Способность поддерживать диалог",
+        "Реакция на партнера",
+        "Инициативность в общении"
+      ]
+    },
+    "vocabulary": {
+      "description": "Словарный запас",
+      "max_score": 10,
+      "criteria": [
+        "Разнообразие лексики",
+        "Соответствие уровню",
+        "Использование идиом"
+      ]
+    },
+    "comprehension": {
+      "description": "Понимание",
+      "max_score": 10,
+      "criteria": [
+        "Понимание вопросов",
+        "Адекватность ответов",
+        "Способность следовать контексту"
+      ]
+    }
+  }
+}

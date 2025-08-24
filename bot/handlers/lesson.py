@@ -1344,6 +1344,19 @@ async def skip_word_build(callback: CallbackQuery, state: FSMContext, user_stati
     await callback.answer()
 
 
+@router.callback_query(F.data == "wb_clear", LessonStates.LEXICAL_WORD_BUILD)
+async def clear_word_build(callback: CallbackQuery, state: FSMContext, user_statistics: UserStatistics, user_progress: UserProgress):
+    """Очистка собранного слова"""
+    user_id = callback.from_user.id
+    
+    # Очищаем собранное слово
+    await state.update_data(word_build_collected="")
+    
+    # Показываем упражнение заново с пустым словом
+    await show_word_build_exercise(user_id, callback.message, state, user_statistics, user_progress)
+    await callback.answer()
+
+
 @router.callback_query(F.data == "next", LessonStates.LEXICAL_WORD_COMPLETE)
 async def word_build_complete_next(callback: CallbackQuery, state: FSMContext, user_statistics: UserStatistics, user_progress: UserProgress):
     user_id = callback.from_user.id
@@ -3537,12 +3550,18 @@ async def handle_unknown_callback(callback: CallbackQuery, state: FSMContext):
 async def handle_unexpected_text(message: Message, state: FSMContext):
     current_state = await state.get_state()
 
+    # Импортируем состояния геймификации
+    from bot.handlers.gamification import GamificationStates
+
     if current_state not in [
         LessonStates.VERB_EXERCISE,
         LessonStates.GRAMMAR_QA,
         LessonStates.NEGATIVE_EXERCISE,
         LessonStates.QUESTION_EXERCISE,
-        LessonStates.MISSING_WORD_EXERCISE # ← Добавлено
+        LessonStates.MISSING_WORD_EXERCISE, # ← Добавлено
+        # Исключаем состояния геймификации
+        GamificationStates.GAMIFICATION_DIALOGUE,
+        GamificationStates.GAMIFICATION_CUSTOM_ROLES
     ]:
         await message.answer(
             "🤔 Сейчас не время для текстового ввода.\n\n"
@@ -3556,8 +3575,16 @@ async def handle_unexpected_voice(message: Message, state: FSMContext):
     """Обработчик для неожиданных голосовых сообщений"""
     current_state = await state.get_state()
 
+    # Импортируем состояния геймификации
+    from bot.handlers.gamification import GamificationStates
+
     # Если голосовое сообщение пришло в состоянии, где его не ждут
-    if current_state not in [LessonStates.PRONUNCIATION_RECORD, LessonStates.LISTENING_PHRASES_RECORD]:
+    if current_state not in [
+        LessonStates.PRONUNCIATION_RECORD, 
+        LessonStates.LISTENING_PHRASES_RECORD,
+        # Исключаем состояния геймификации
+        GamificationStates.GAMIFICATION_DIALOGUE
+    ]:
         await message.answer(
             "🎤 Сейчас не время для голосовых сообщений.\n\n"
             "Дождись соответствующего упражнения или вернись в главное меню.",
@@ -3570,6 +3597,16 @@ async def handle_unexpected_voice(message: Message, state: FSMContext):
 async def handle_unexpected_message(message: Message, state: FSMContext):
     """Обработчик для всех остальных типов сообщений"""
     current_state = await state.get_state()
+
+    # Импортируем состояния геймификации
+    from bot.handlers.gamification import GamificationStates
+
+    # Исключаем состояния геймификации
+    if current_state in [
+        GamificationStates.GAMIFICATION_DIALOGUE,
+        GamificationStates.GAMIFICATION_CUSTOM_ROLES
+    ]:
+        return  # Пропускаем обработку для состояний геймификации
 
     await message.answer(
         f"🤷‍♂️ Не понимаю этот тип сообщения.\n\n"

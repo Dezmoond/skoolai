@@ -1,0 +1,887 @@
+{
+    "1068684363": {
+        "lessons": {
+            "introduction_to_it_english": {
+                "status": "completed",
+                "blocks": {
+                    "terms": {
+                        "completed": true,
+                        "average_score": 100.0
+                    },
+                    "pronunciation": {
+                        "completed": true,
+                        "average_score": 64.52000000000001,
+                        "attempts": [
+                            {
+                                "word": "file",
+                                "score": 85.7,
+                                "timestamp": "2025-07-30T19:11:36.467536",
+                                "user_phonemes": "fal",
+                                "expected_phonemes": "fail"
+                            },
+                            {
+                                "word": "folder",
+                                "score": 40.0,
+                                "timestamp": "2025-07-30T19:12:50.065244",
+                                "user_phonemes": "fɑda",
+                                "expected_phonemes": "foʊldə"
+                            },
+                            {
+                                "word": "command",
+                                "score": 83.3,
+                                "timestamp": "2025-07-30T19:13:10.782754",
+                                "user_phonemes": "kamand",
+                                "expected_phonemes": "kəmand"
+                            },
+                            {
+                                "word": "user",
+                                "score": 66.7,
+                                "timestamp": "2025-07-30T19:13:36.775756",
+                                "user_phonemes": "ijuze",
+                                "expected_phonemes": "juzə"
+                            },
+                            {
+                                "word": "data",
+                                "score": 66.7,
+                                "timestamp": "2025-07-30T19:13:51.343638",
+                                "user_phonemes": "deta",
+                                "expected_phonemes": "deitə"
+                            },
+                            {
+                                "word": "run",
+                                "score": 33.3,
+                                "timestamp": "2025-07-30T19:14:02.559239",
+                                "user_phonemes": "uan",
+                                "expected_phonemes": "ɹʌn"
+                            },
+                            {
+                                "word": "save",
+                                "score": 85.7,
+                                "timestamp": "2025-07-30T19:14:14.029223",
+                                "user_phonemes": "eiv",
+                                "expected_phonemes": "seiv"
+                            },
+                            {
+                                "word": "open",
+                                "score": 44.4,
+                                "timestamp": "2025-07-30T19:14:23.815651",
+                                "user_phonemes": "ɑpen",
+                                "expected_phonemes": "oʊpən"
+                            },
+                            {
+                                "word": "create",
+                                "score": 72.7,
+                                "timestamp": "2025-07-30T19:14:36.956717",
+                                "user_phonemes": "kueit",
+                                "expected_phonemes": "kɹieit"
+                            },
+                            {
+                                "word": "error",
+                                "score": 66.7,
+                                "timestamp": "2025-07-30T19:14:47.264112",
+                                "user_phonemes": "eɹɑ",
+                                "expected_phonemes": "eɹə"
+                            }
+                        ]
+                    },
+                    "lexical": {
+                        "completed": true,
+                        "average_score": 96.0
+                    },
+                    "lexical_en_to_ru": {
+                        "completed": true,
+                        "average_score": 100.0,
+                        "attempts": [
+                            {
+                                "word": "error",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:14:58.140428",
+                                "user_result": "ошибка"
+                            },
+                            {
+                                "word": "open",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:03.325180",
+                                "user_result": "открывать"
+                            },
+                            {
+                                "word": "file",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:07.695635",
+                                "user_result": "файл"
+                            },
+                            {
+                                "word": "create",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:11.871045",
+                                "user_result": "создавать"
+                            },
+                            {
+                                "word": "run",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:18.057635",
+                                "user_result": "запускать"
+                            },
+                            {
+                                "word": "user",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:22.107625",
+                                "user_result": "пользователь"
+                            },
+                            {
+                                "word": "save",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:25.469520",
+                                "user_result": "сохранять"
+                            },
+                            {
+                                "word": "data",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:29.328833",
+                                "user_result": "данные"
+                            },
+                            {
+                                "word": "command",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:32.363746",
+                                "user_result": "команда"
+                            },
+                            {
+                                "word": "folder",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:36.800678",
+                                "user_result": "папка"
+                            }
+                        ]
+                    },
+                    "lexical_ru_to_en": {
+                        "completed": true,
+                        "average_score": 100.0,
+                        "attempts": [
+                            {
+                                "word": "ошибка",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:43.064999",
+                                "user_result": "error"
+                            },
+                            {
+                                "word": "открывать",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:48.984755",
+                                "user_result": "open"
+                            },
+                            {
+                                "word": "файл",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:52.543679",
+                                "user_result": "file"
+                            },
+                            {
+                                "word": "создавать",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:15:56.930962",
+                                "user_result": "create"
+                            },
+                            {
+                                "word": "запускать",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:16:00.032697",
+                                "user_result": "run"
+                            },
+                            {
+                                "word": "пользователь",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:16:03.848324",
+                                "user_result": "user"
+                            },
+                            {
+                                "word": "сохранять",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:16:06.731570",
+                                "user_result": "save"
+                            },
+                            {
+                                "word": "данные",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:16:10.701885",
+                                "user_result": "data"
+                            },
+                            {
+                                "word": "команда",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:16:14.390375",
+                                "user_result": "command"
+                            },
+                            {
+                                "word": "папка",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:16:18.415224",
+                                "user_result": "folder"
+                            }
+                        ]
+                    },
+                    "lexical_word_build": {
+                        "completed": true,
+                        "average_score": 80.0,
+                        "attempts": [],
+                        "correct_count": 4,
+                        "total_count": 5
+                    },
+                    "grammar": {
+                        "completed": true,
+                        "average_score": 100.0
+                    },
+                    "lexico_grammar": {
+                        "completed": true,
+                        "average_score": 24.137931034482758
+                    },
+                    "lexico_grammar_verb": {
+                        "completed": true,
+                        "average_score": 25.0,
+                        "attempts": [
+                            {
+                                "word": "I [___] the file every day. (save)",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:19:45.232994",
+                                "user_message": "saves"
+                            },
+                            {
+                                "word": "He [___] the program in the morning. (run)",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:19:59.733750",
+                                "user_message": "tuner"
+                            },
+                            {
+                                "word": "She always [___] a new folder. (create)",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:20:14.336673",
+                                "user_message": "created"
+                            },
+                            {
+                                "word": "We [___] the document before exit. (save)",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:20:26.754056",
+                                "user_message": "saves"
+                            },
+                            {
+                                "word": "You [___] the window to see the file. (open)",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:20:44.508752",
+                                "user_message": "open"
+                            },
+                            {
+                                "word": "They [___] a command here. (run)",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:20:55.716868",
+                                "user_message": "runs"
+                            },
+                            {
+                                "word": "It [___] data automatically. (save)",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:21:07.206804",
+                                "user_message": "saves"
+                            },
+                            {
+                                "word": "The system often [___] an error . (create)",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:21:17.512120",
+                                "user_message": "created"
+                            }
+                        ],
+                        "correct_count": 2,
+                        "total_count": 8
+                    },
+                    "lexico_grammar_mchoice": {
+                        "completed": true,
+                        "average_score": 25.0,
+                        "attempts": [
+                            {
+                                "word": "She [___] new data for the experiment every day.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:21:30.200790",
+                                "user_message": "create"
+                            },
+                            {
+                                "word": "They [___] a command before they start work.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:21:37.520850",
+                                "user_message": "save"
+                            },
+                            {
+                                "word": "He [___] the file to check its contents.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:21:42.574797",
+                                "user_message": "open"
+                            },
+                            {
+                                "word": "We [___] a command to start the program.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:21:49.137731",
+                                "user_message": "runs"
+                            }
+                        ],
+                        "correct_count": 1,
+                        "total_count": 4
+                    },
+                    "lexico_grammar_negative": {
+                        "completed": true,
+                        "average_score": 0.0,
+                        "attempts": [
+                            {
+                                "word": "I save a file after editing.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:22:28.579778",
+                                "user_message": "i not save a like after editing"
+                            },
+                            {
+                                "word": "She opens a folder",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:23:19.906358",
+                                "user_message": "she opens’t a folder"
+                            },
+                            {
+                                "word": "The system runs a command",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:23:52.174876",
+                                "user_message": "don’t the system runs a command"
+                            },
+                            {
+                                "word": "They create data for the test",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:24:16.470070",
+                                "user_message": "they don’t create data for the test"
+                            }
+                        ],
+                        "correct_count": 0,
+                        "total_count": 4
+                    },
+                    "lexico_grammar_question": {
+                        "completed": true,
+                        "average_score": 33.33333333333333,
+                        "attempts": [
+                            {
+                                "word": "He opens data in the program.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:46:27.714856",
+                                "user_message": "is he opens data in the program&"
+                            },
+                            {
+                                "word": "The system runs an error check.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:46:56.601370",
+                                "user_message": "does the system runs an error check?"
+                            },
+                            {
+                                "word": "She creates a user profile.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:47:27.476015",
+                                "user_message": "does she create a user profile?"
+                            }
+                        ],
+                        "correct_count": 1,
+                        "total_count": 3
+                    },
+                    "lexico_grammar_missing_word": {
+                        "completed": true,
+                        "average_score": 30.0,
+                        "attempts": [
+                            {
+                                "word": "I want to [___] a new folder.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:47:50.912416",
+                                "user_message": "runs"
+                            },
+                            {
+                                "word": "Please [___] the file before closing.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:48:08.514599",
+                                "user_message": "run"
+                            },
+                            {
+                                "word": "He can [___] the command now.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:48:19.569570",
+                                "user_message": "run"
+                            },
+                            {
+                                "word": "The user opens the [___].",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:48:31.237450",
+                                "user_message": "folder"
+                            },
+                            {
+                                "word": "There is an [___] in the data.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:48:38.872457",
+                                "user_message": "file"
+                            },
+                            {
+                                "word": "We process [___] every day.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:48:48.629300",
+                                "user_message": "command"
+                            },
+                            {
+                                "word": "She wants to [___] a new user.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:49:09.360469",
+                                "user_message": "save"
+                            },
+                            {
+                                "word": "You can [___] this file with a text editor.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:49:18.856122",
+                                "user_message": "save"
+                            },
+                            {
+                                "word": "They [___] important files every hour.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:49:39.259699",
+                                "user_message": "run"
+                            },
+                            {
+                                "word": "The system [___] a command automatically.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:49:47.507303",
+                                "user_message": "error"
+                            }
+                        ],
+                        "correct_count": 3,
+                        "total_count": 10
+                    },
+                    "listening": {
+                        "completed": true,
+                        "average_score": 53.333333333333336
+                    },
+                    "listening_true_false": {
+                        "completed": true,
+                        "average_score": 60.0,
+                        "attempts": [
+                            {
+                                "item_id": "I save the file before closing the program. | You lose your data if you don't save the file.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:50:15.339470",
+                                "user_message": "True"
+                            },
+                            {
+                                "item_id": "She opens the folder to find the file. | She wants to see what is inside the folder.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:50:23.308444",
+                                "user_message": "False"
+                            },
+                            {
+                                "item_id": "He runs a command in the terminal. | He uses a command to start the program.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:50:31.041077",
+                                "user_message": "True"
+                            },
+                            {
+                                "item_id": "There is an error in the command. | The command works perfectly without any problems.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:50:36.310836",
+                                "user_message": "False"
+                            },
+                            {
+                                "item_id": "We create a new folder for important data. | We delete the folder after saving the data.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:50:42.120694",
+                                "user_message": "True"
+                            }
+                        ],
+                        "correct_count": 3,
+                        "total_count": 5
+                    },
+                    "listening_choice": {
+                        "completed": true,
+                        "average_score": 100.0,
+                        "attempts": [
+                            {
+                                "item_id": "The user opens a folder to find the file. | What does the user do?",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:51:17.730763",
+                                "user_message": "Opens a folder"
+                            },
+                            {
+                                "item_id": "She saves the file before closing the program. | What does she do with the file?",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:51:29.064505",
+                                "user_message": "Saves the file"
+                            },
+                            {
+                                "item_id": "He runs a command in the terminal. | What does he do?",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:51:34.781686",
+                                "user_message": "Runs a command"
+                            },
+                            {
+                                "item_id": "We create a new folder for important data. | What do we do with the folder?",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:51:41.997320",
+                                "user_message": "Create it"
+                            },
+                            {
+                                "item_id": "There is an error in the command. | What is wrong?",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:51:50.341500",
+                                "user_message": "There is an error in the command"
+                            }
+                        ],
+                        "correct_count": 5,
+                        "total_count": 5
+                    },
+                    "listening_phrases": {
+                        "completed": true,
+                        "average_score": 100.0,
+                        "attempts": [
+                            {
+                                "item_id": "I save the file every day.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:52:12.145532",
+                                "score": 0.0,
+                                "user_message": "Пропущено"
+                            },
+                            {
+                                "item_id": "She opens the folder now.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:52:30.459895",
+                                "score": 0.0,
+                                "user_message": "Пропущено"
+                            },
+                            {
+                                "item_id": "He runs a command in the terminal.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:53:05.252561",
+                                "score": 0.0,
+                                "user_message": "Пропущено"
+                            },
+                            {
+                                "item_id": "We create new data for the test.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:53:21.159756",
+                                "score": 0.0,
+                                "user_message": "Пропущено"
+                            },
+                            {
+                                "item_id": "There is an error in the file.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:53:44.503256",
+                                "score": 0.0,
+                                "user_message": "Пропущено"
+                            }
+                        ],
+                        "correct_count": 5,
+                        "total_count": 5
+                    },
+                    "writing": {
+                        "completed": true,
+                        "average_score": 66.66666666666666
+                    },
+                    "writing_sentences": {
+                        "completed": true,
+                        "average_score": 100.0,
+                        "attempts": [
+                            {
+                                "item_id": "data",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:54:18.534399",
+                                "user_message": "Ш ыфму вфеф ашду цшер ьн ышыеук ещвфн"
+                            },
+                            {
+                                "item_id": "save",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:55:27.790587",
+                                "user_message": "I save file with my sister today"
+                            }
+                        ],
+                        "correct_count": 2,
+                        "total_count": 2
+                    },
+                    "writing_translation": {
+                        "completed": true,
+                        "average_score": 50.0,
+                        "attempts": [
+                            {
+                                "item_id": "Пользователь сохраняет файл каждый день",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:55:59.633585",
+                                "user_message": "User save file every day"
+                            },
+                            {
+                                "item_id": "Система запускает команду",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:56:32.727606",
+                                "user_message": "System rans command"
+                            },
+                            {
+                                "item_id": "Он создаёт новую папку для данных",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T19:56:52.878646",
+                                "user_message": "He"
+                            },
+                            {
+                                "item_id": "Я хочу создать новый файл",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:57:15.781118",
+                                "user_message": "I want create new filt"
+                            }
+                        ],
+                        "correct_count": 2,
+                        "total_count": 4
+                    },
+                    "speaking": {
+                        "completed": true,
+                        "average_score": 100.0
+                    },
+                    "speaking_topics": {
+                        "completed": false,
+                        "average_score": 100.0,
+                        "attempts": [
+                            {
+                                "item_id": "What does the user do with new data?",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T19:58:30.925515"
+                            }
+                        ],
+                        "correct_count": 1,
+                        "total_count": 1
+                    }
+                },
+                "speaking_dialogues": [
+                    {
+                        "dialogue_id": "speaking_1068684363_0",
+                        "timestamp": "2025-07-30T19:58:30.923514",
+                        "topic": "What does the user do with new data?",
+                        "messages": [
+                            {
+                                "timestamp": "2025-07-30T19:58:30.923514",
+                                "user_message": "Debugging is challenge but necessary part of development. I use print statements and debugger tools.",
+                                "gpt_response": "🎙️ <b>Отличная работа!</b>\n\nВы хорошо раскрыли тему и показали уверенное владение английским языком в IT контексте. Продолжайте практиковаться - ваши навыки говорения развиваются!\n\n💡 <b>Совет:</b> Попробуйте использовать больше технических терминов в следующих высказываниях."
+                            }
+                        ],
+                        "dialogue_length": 1
+                    }
+                ]
+            }
+        },
+        "total_lessons_completed": 1,
+        "global_settings": {}
+    },
+    "1261714822": {
+        "lessons": {
+            "introduction_to_it_english": {
+                "status": "in_progress",
+                "blocks": {
+                    "terms": {
+                        "completed": false,
+                        "average_score": 0.0
+                    },
+                    "pronunciation": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    },
+                    "lexical": {
+                        "completed": false,
+                        "average_score": 0.0
+                    },
+                    "lexical_en_to_ru": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    },
+                    "lexical_ru_to_en": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    },
+                    "lexical_word_build": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    },
+                    "grammar": {
+                        "completed": false,
+                        "average_score": 0.0
+                    },
+                    "lexico_grammar": {
+                        "completed": false,
+                        "average_score": 0.0
+                    },
+                    "lexico_grammar_verb": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    },
+                    "lexico_grammar_mchoice": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    },
+                    "lexico_grammar_negative": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    },
+                    "lexico_grammar_question": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    },
+                    "lexico_grammar_missing_word": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    },
+                    "listening": {
+                        "completed": true,
+                        "average_score": 53.333333333333336
+                    },
+                    "listening_true_false": {
+                        "completed": true,
+                        "average_score": 80.0,
+                        "attempts": [
+                            {
+                                "item_id": "I save the file before closing the program. | You lose your data if you don't save the file.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T20:59:35.637180",
+                                "user_message": "True"
+                            },
+                            {
+                                "item_id": "She opens the folder to find the file. | She wants to see what is inside the folder.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T20:59:38.423288",
+                                "user_message": "True"
+                            },
+                            {
+                                "item_id": "He runs a command in the terminal. | He uses a command to start the program.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T20:59:41.288195",
+                                "user_message": "True"
+                            },
+                            {
+                                "item_id": "There is an error in the command. | The command works perfectly without any problems.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T20:59:44.226284",
+                                "user_message": "False"
+                            },
+                            {
+                                "item_id": "We create a new folder for important data. | We delete the folder after saving the data.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T20:59:47.066036",
+                                "user_message": "True"
+                            }
+                        ],
+                        "correct_count": 4,
+                        "total_count": 5
+                    },
+                    "listening_choice": {
+                        "completed": true,
+                        "average_score": 20.0,
+                        "attempts": [
+                            {
+                                "item_id": "The user opens a folder to find the file. | What does the user do?",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T20:59:56.438138",
+                                "user_message": "Creates a command"
+                            },
+                            {
+                                "item_id": "She saves the file before closing the program. | What does she do with the file?",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T20:59:59.023052",
+                                "user_message": "Runs the file"
+                            },
+                            {
+                                "item_id": "He runs a command in the terminal. | What does he do?",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T21:00:01.354400",
+                                "user_message": "Saves data"
+                            },
+                            {
+                                "item_id": "We create a new folder for important data. | What do we do with the folder?",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T21:00:03.863947",
+                                "user_message": "Create it"
+                            },
+                            {
+                                "item_id": "There is an error in the command. | What is wrong?",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T21:00:06.513881",
+                                "user_message": "There is no user"
+                            }
+                        ],
+                        "correct_count": 1,
+                        "total_count": 5
+                    },
+                    "listening_phrases": {
+                        "completed": true,
+                        "average_score": 60.0,
+                        "attempts": [
+                            {
+                                "item_id": "I save the file every day.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T21:00:19.039598",
+                                "score": 85.7,
+                                "user_message": "Произношение с точностью 85.7%"
+                            },
+                            {
+                                "item_id": "She opens the folder now.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T21:00:32.108121",
+                                "score": 75.7,
+                                "user_message": "Произношение с точностью 75.7%"
+                            },
+                            {
+                                "item_id": "He runs a command in the terminal.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T20:51:03.462656",
+                                "score": 0.0,
+                                "user_message": "Пропущено"
+                            },
+                            {
+                                "item_id": "We create new data for the test.",
+                                "is_correct": false,
+                                "timestamp": "2025-07-30T20:51:04.988745",
+                                "score": 0.0,
+                                "user_message": "Пропущено"
+                            },
+                            {
+                                "item_id": "There is an error in the file.",
+                                "is_correct": true,
+                                "timestamp": "2025-07-30T21:00:46.435085",
+                                "score": 89.5,
+                                "user_message": "Произношение с точностью 89.5%"
+                            }
+                        ],
+                        "correct_count": 3,
+                        "total_count": 5
+                    },
+                    "writing": {
+                        "completed": false,
+                        "average_score": 0.0
+                    },
+                    "writing_sentences": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    },
+                    "writing_translation": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    },
+                    "speaking": {
+                        "completed": false,
+                        "average_score": 0.0
+                    },
+                    "speaking_topics": {
+                        "completed": false,
+                        "average_score": 0.0,
+                        "attempts": []
+                    }
+                }
+            }
+        },
+        "total_lessons_completed": 0,
+        "global_settings": {}
+    }
+}

@@ -8,7 +8,15 @@ from aiogram.types import Message, CallbackQuery
 from aiogram.filters import CommandStart, Command
 from aiogram.fsm.context import FSMContext
 
-from bot.keyboards import get_start_keyboard, get_main_menu_keyboard, get_block_menu_keyboard
+from bot.keyboards import (
+    get_start_keyboard, 
+    get_main_menu_keyboard, 
+    get_block_menu_keyboard,
+    get_lexical_submenu_keyboard,
+    get_practical_submenu_keyboard,
+    get_listening_submenu_keyboard,
+    get_writing_submenu_keyboard
+)
 from bot.states import LessonStates
 from config import MESSAGES, CURRENT_LESSON_ID
 from bot.statistics import UserStatistics
@@ -254,6 +262,12 @@ async def restart_lesson(callback: CallbackQuery, state: FSMContext, user_progre
 
     await callback.answer()
 
+@router.callback_query(F.data == "gamification_menu")
+async def gamification_menu_handler(callback: CallbackQuery, state: FSMContext):
+    """Обработчик кнопки геймификации"""
+    from bot.handlers.gamification import show_gamification_menu
+    await show_gamification_menu(callback, state)
+
 
 @router.callback_query(F.data == "continue_lesson")
 async def continue_lesson(callback: CallbackQuery, state: FSMContext, user_statistics: UserStatistics, user_progress: UserProgress):
@@ -376,14 +390,11 @@ async def handle_menu_navigation(callback: CallbackQuery, state: FSMContext, use
 
     elif menu_type == "lexical":
         await callback.message.edit_text(
-            "📝 **Блок: Лексические упражнения**\\n\\n"
-            "Упражнения на перевод технических терминов в обе стороны.",
+            "📝 **Лексические упражнения**\n\n"
+            "Выберите тип упражнения:",
             parse_mode="Markdown",
-            reply_markup=get_block_menu_keyboard()
+            reply_markup=get_lexical_submenu_keyboard()
         )
-        # Запускаем лексический блок
-        from bot.handlers.lesson import start_lexical_en_to_ru_block
-        await start_lexical_en_to_ru_block(user_id, callback.message, state, user_statistics, user_progress)
 
     elif menu_type == "grammar":
         await callback.message.edit_text(
@@ -398,33 +409,97 @@ async def handle_menu_navigation(callback: CallbackQuery, state: FSMContext, use
 
     elif menu_type == "exercises": # Это будет общий блок для lexico_grammar
         await callback.message.edit_text(
-            "✏️ **Блок: Практические упражнения**\\n\\n"
-            "Лексико-грамматические упражнения на IT тематику.",
+            "✏️ **Практические упражнения**\n\n"
+            "Выберите тип упражнения:",
             parse_mode="Markdown",
-            reply_markup=get_block_menu_keyboard()
+            reply_markup=get_practical_submenu_keyboard()
         )
-        # Запускаем первый подблок лексико-грамматических упражнений
-        from bot.handlers.lesson import start_verb_exercise
-        await start_verb_exercise(user_id, callback.message, state, user_statistics, user_progress) # user_id добавлен
 
     elif menu_type == "listening":
         await callback.message.edit_text(
-            "🎧 **Блок: Аудирование**\\n\\n"
-            "Упражнения на понимание речи на слух с IT терминологией.",
-            parse_mode="Markdown"
+            "🎧 **Аудирование**\n\n"
+            "Выберите тип упражнения:",
+            parse_mode="Markdown",
+            reply_markup=get_listening_submenu_keyboard()
         )
-        # Запускаем блок аудирования
-        from bot.handlers.lesson import start_listening_true_false
-        await start_listening_true_false(user_id, callback.message, state, user_statistics, user_progress) # user_id добавлен
 
     elif menu_type == "writing":
         await callback.message.edit_text(
-            "✍️ **Блок: Письменная речь**\\n\\n"
-            "Упражнения на составление предложений и перевод с IT терминологией.",
+            "✍️ **Письмо**\n\n"
+            "Выберите тип упражнения:",
+            parse_mode="Markdown",
+            reply_markup=get_writing_submenu_keyboard()
+        )
+
+    elif menu_type == "gamification":
+        await callback.message.edit_text(
+            "🎮 **Блок: Геймификация**\\n\\n"
+            "Ролевые игры для изучения английского в реальных ситуациях.",
             parse_mode="Markdown"
         )
-        # Запускаем блок письма
-        from bot.handlers.lesson import start_writing_sentences
-        await start_writing_sentences(user_id, callback.message, state, user_statistics, user_progress) # user_id добавлен
+        # Запускаем блок геймификации
+        from bot.handlers.gamification import show_gamification_menu
+        await show_gamification_menu(callback, state)
 
+    await callback.answer()
+
+
+@router.callback_query(F.data.startswith("exercise_"))
+async def handle_exercise_selection(callback: CallbackQuery, state: FSMContext, user_statistics: UserStatistics, user_progress: UserProgress):
+    """Обработка выбора конкретного упражнения"""
+    exercise_type = callback.data.replace("exercise_", "")
+    user_id = callback.from_user.id
+    
+    if exercise_type == "lexical_en_to_ru":
+        from bot.handlers.lesson import start_lexical_en_to_ru_block
+        await start_lexical_en_to_ru_block(user_id, callback.message, state, user_statistics, user_progress)
+    
+    elif exercise_type == "lexical_ru_to_en":
+        from bot.handlers.lesson import start_lexical_ru_to_en_block
+        await start_lexical_ru_to_en_block(user_id, callback.message, state, user_statistics, user_progress)
+    
+    elif exercise_type == "word_build":
+        from bot.handlers.lesson import start_word_build
+        await start_word_build(callback, state, user_statistics, user_progress)
+    
+    elif exercise_type == "verb_form":
+        from bot.handlers.lesson import start_verb_exercise
+        await start_verb_exercise(user_id, callback.message, state, user_statistics, user_progress)
+    
+    elif exercise_type == "mchoice":
+        from bot.handlers.lesson import start_mchoice_exercise
+        await start_mchoice_exercise(user_id, callback.message, state, user_statistics, user_progress)
+    
+    elif exercise_type == "missing_word":
+        from bot.handlers.lesson import start_missing_word
+        await start_missing_word(user_id, callback.message, state, user_statistics, user_progress)
+    
+    elif exercise_type == "negative":
+        from bot.handlers.lesson import start_negative_exercise
+        await start_negative_exercise(user_id, callback.message, state, user_statistics, user_progress)
+    
+    elif exercise_type == "question":
+        from bot.handlers.lesson import start_question_exercise
+        await start_question_exercise(user_id, callback.message, state, user_statistics, user_progress)
+    
+    elif exercise_type == "listening_true_false":
+        from bot.handlers.lesson import start_listening_true_false
+        await start_listening_true_false(user_id, callback.message, state, user_statistics, user_progress)
+    
+    elif exercise_type == "listening_choice":
+        from bot.handlers.lesson import start_listening_choice
+        await start_listening_choice(user_id, callback.message, state, user_statistics, user_progress)
+    
+    elif exercise_type == "listening_phrases":
+        from bot.handlers.lesson import start_listening_phrases
+        await start_listening_phrases(user_id, callback.message, state, user_statistics, user_progress)
+    
+    elif exercise_type == "writing_sentences":
+        from bot.handlers.lesson import start_writing_sentences
+        await start_writing_sentences(user_id, callback.message, state, user_statistics, user_progress)
+    
+    elif exercise_type == "writing_translation":
+        from bot.handlers.lesson import start_writing_translation
+        await start_writing_translation(user_id, callback.message, state, user_statistics, user_progress)
+    
     await callback.answer()

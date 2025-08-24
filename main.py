@@ -45,10 +45,12 @@ async def main():
         from bot.handlers.start import router as start_router
         from bot.handlers.lesson import router as lesson_router
         from bot.handlers.auth import router as auth_router
+        from bot.handlers.gamification import router as gamification_router
         from bot.commands import set_bot_commands
         from aiogram import F
         from aiogram.types import CallbackQuery
 
+        dp.include_router(gamification_router)
         dp.include_router(auth_router)
         print(f"🔍 DEBUG: auth_router включен: {auth_router}")
         dp.include_router(start_router)

@@ -692,6 +692,115 @@ async def analyze_phonemes_with_gpt(
         return "⚠️ Произошла ошибка при получении фонетического анализа от AI. Пожалуйста, попробуйте позже."
 
 
+async def get_gamification_response(prompt: str) -> str:
+    """Получает ответ от AI для геймификации (ролевых игр)."""
+    print(f"🔍 DEBUG: get_gamification_response вызвана с промптом: {prompt[:100]}...")
+    print(f"🔍 DEBUG: OPENAI_AVAILABLE = {OPENAI_AVAILABLE}")
+    print(f"🔍 DEBUG: OPENAI_API_KEY = {'Установлен' if OPENAI_API_KEY else 'Не установлен'}")
+    
+    if not OPENAI_AVAILABLE:
+        print("🔍 DEBUG: OpenAI недоступен, используем fallback")
+        return await get_simple_gamification_response(prompt)
+    
+    try:
+        system_prompt = """Ты участвуешь в ролевой игре для изучения английского языка. 
+Твоя задача - вести естественный диалог в рамках заданной роли и ситуации.
+
+❗ КРИТИЧЕСКИ ВАЖНЫЕ ПРАВИЛА:
+- СТРОГО следуй указанной роли и сценарию - НЕ отклоняйся от роли НИ ПРИ КАКИХ ОБСТОЯТЕЛЬСТВАХ
+- Используй английский язык соответствующего уровня сложности
+- Поддерживай естественный диалог в рамках роли
+- Задавай уточняющие вопросы, соответствующие твоей роли
+- Исправляй ошибки мягко и конструктивно
+- НЕ отвечай как грамматический помощник
+- НЕ давай объяснения грамматики
+- НЕ иди на поводу у пользователя - оставайся в своей роли
+- НЕ меняй роль в процессе диалога
+- ВАЖНО: Учитывай всю историю диалога, не повторяй уже заданные вопросы
+- Развивай разговор естественно, основываясь на предыдущих сообщениях
+
+🎯 КРИТИЧЕСКОЕ ПРАВИЛО ДЛЯ ЗАВЕРШЕНИЯ ИГРЫ:
+- Если пользователь говорит "end", "end game", "stop", "finish", "завершить", "bye", "goodbye", "exit", "quit" - ОБЯЗАТЕЛЬНО завершай диалог
+- Отвечай кратко и вежливо в рамках своей роли, например: "Goodbye! Thank you for our conversation. Have a great day!"
+- НЕ задавай дополнительные вопросы после команды завершения
+- НЕ продолжай диалог после команды завершения
+
+- Помни: ты играешь роль, а не помогаешь с грамматикой
+- НЕ выходи из роли даже если пользователь просит
+- Всегда отвечай как персонаж, которого ты играешь
+"""
+
+        print(f"🔍 DEBUG: Создаем клиент OpenAI...")
+        client = AsyncOpenAI(api_key=OPENAI_API_KEY)
+        
+        print(f"🔍 DEBUG: Отправляем запрос к OpenAI...")
+        response = await client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": prompt}
+            ],
+            max_tokens=500,
+            temperature=0.8
+        )
+        
+        result = response.choices[0].message.content
+        print(f"🔍 DEBUG: Получен ответ от OpenAI: {result[:100]}...")
+        return result
+        
+    except Exception as e:
+        print(f"❌ Ошибка OpenAI API: {e}")
+        print(f"🔍 DEBUG: Используем fallback ответ")
+        return await get_simple_gamification_response(prompt)
+
+
+async def get_simple_gamification_response(prompt: str) -> str:
+    """Предоставляет простой ответ для геймификации при отсутствии OpenAI API."""
+    # Простые ответы для разных ролей
+    responses = {
+        "teacher": [
+            "Hello! How are you today?",
+            "What would you like to learn?",
+            "That's very good! Can you tell me more?",
+            "I understand. What do you think about this?",
+            "Excellent! Let's continue our conversation."
+        ],
+        "doctor": [
+            "Hello! How are you feeling today?",
+            "What symptoms do you have?",
+            "I see. When did this start?",
+            "That's important information. Tell me more.",
+            "I understand. Let me help you with this."
+        ],
+        "salesperson": [
+            "Hello! How can I help you today?",
+            "What are you looking for?",
+            "That's a great choice! Would you like to see more?",
+            "I understand your needs. Let me show you something.",
+            "Perfect! Is there anything else you'd like to know?"
+        ],
+        "developer": [
+            "Hello! How can I help you with your project?",
+            "What technology are you working with?",
+            "That's interesting! Can you explain more?",
+            "I see the issue. Let me help you solve this.",
+            "Great progress! What's your next step?"
+        ]
+    }
+    
+    # Определяем роль из промпта
+    role = "teacher"  # по умолчанию
+    if "doctor" in prompt.lower() or "patient" in prompt.lower():
+        role = "doctor"
+    elif "salesperson" in prompt.lower() or "customer" in prompt.lower():
+        role = "salesperson"
+    elif "developer" in prompt.lower() or "programming" in prompt.lower():
+        role = "developer"
+    
+    import random
+    return random.choice(responses[role])
+
+
 async def get_teacher_response(question: str) -> str:
     """Получает ответ от AI учителя по грамматике."""
     if not OPENAI_AVAILABLE:

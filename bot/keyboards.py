@@ -95,10 +95,11 @@ def get_main_menu_keyboard():
     keyboard.button(text="🎧 Аудирование", callback_data="menu_listening")
     keyboard.button(text="✍️ Письмо", callback_data="menu_writing")
     keyboard.button(text="💬 Говорение", callback_data="menu_speaking")
+    keyboard.button(text="🎮 Геймификация", callback_data="gamification_menu")
     keyboard.button(text="🔄 Перезапуск", callback_data="restart_lesson")
     keyboard.button(text="📊 Моя статистика", callback_data="show_statistics")
     keyboard.button(text="🔐 Авторизация / Регистрация", callback_data="auth_menu")
-    keyboard.adjust(1, 2, 2, 2, 2, 2, 1, 1, 1)
+    keyboard.adjust(1, 2, 2, 2, 2, 2, 1, 1, 1, 1)
     return keyboard.as_markup()
 
 
@@ -210,6 +211,10 @@ def get_word_build_keyboard(parts: list, collected: str = ""):
     for part in parts:
         kb.button(text=part, callback_data=f"wb_part_{part}")
 
+    # После цикла for part in parts:
+    if collected:  # Показываем кнопку очистки только если что-то собрано
+        kb.button(text="🗑️ Очистить", callback_data="wb_clear")    
+
     kb.button(text="✅ Проверить", callback_data="wb_check")
     kb.button(text="⏩ Пропустить", callback_data="wb_skip")
     kb.adjust(2)  # Делаем по 2 кнопки в ряд
@@ -275,4 +280,114 @@ def get_auth_cancel_keyboard():
     """Клавиатура отмены авторизации"""
     keyboard = InlineKeyboardBuilder()
     keyboard.button(text="🔙 Отмена", callback_data="auth_menu")
+    return keyboard.as_markup()
+
+
+# Клавиатуры для геймификации
+def get_gamification_menu_keyboard():
+    """Клавиатура меню геймификации"""
+    keyboard = InlineKeyboardBuilder()
+    keyboard.button(text="🎮 Ролевые игры", callback_data="gamification_roleplay")
+    keyboard.button(text="🔙 Назад", callback_data="main_menu")
+    keyboard.adjust(1)
+    return keyboard.as_markup()
+
+
+def get_roleplay_scenarios_keyboard():
+    """Клавиатура выбора сценария ролевой игры"""
+    keyboard = InlineKeyboardBuilder()
+    keyboard.button(text="👨‍🎓 Ученик ↔️ AI Учитель", callback_data="scenario_student_teacher")
+    keyboard.button(text="🏥 Пациент ↔️ AI Врач", callback_data="scenario_patient_doctor")
+    keyboard.button(text="🛒 Покупатель ↔️ AI Продавец", callback_data="scenario_customer_seller")
+    keyboard.button(text="💻 Junior DS ↔️ Senior Dev", callback_data="scenario_junior_senior")
+    keyboard.button(text="👔 Соискатель ↔️ HR", callback_data="scenario_job_interview")
+    keyboard.button(text="🎯 Кастомная игра", callback_data="scenario_custom")
+    keyboard.button(text="🔙 Назад", callback_data="gamification_menu")
+    keyboard.adjust(1)
+    return keyboard.as_markup()
+
+
+def get_cefr_level_keyboard():
+    """Клавиатура выбора уровня CEFR"""
+    keyboard = InlineKeyboardBuilder()
+    keyboard.button(text="🟢 A1 - Начинающий", callback_data="level_a1")
+    keyboard.button(text="🟡 A2 - Элементарный", callback_data="level_a2")
+    keyboard.button(text="🟠 B1 - Средний", callback_data="level_b1")
+    keyboard.button(text="🔴 B2 - Выше среднего", callback_data="level_b2")
+    keyboard.button(text="🟣 C1 - Продвинутый", callback_data="level_c1")
+    keyboard.button(text="🔙 Назад", callback_data="gamification_roleplay")
+    keyboard.adjust(1)
+    return keyboard.as_markup()
+
+
+def get_dialogue_control_keyboard():
+    """Клавиатура управления диалогом"""
+    keyboard = InlineKeyboardBuilder()
+    keyboard.button(text="🔚 Завершить диалог", callback_data="dialogue_end")
+    keyboard.button(text="🔄 Перевести на русский", callback_data="dialogue_translate")
+    keyboard.button(text="🔙 Назад", callback_data="gamification_roleplay")
+    keyboard.adjust(1, 1, 1)
+    return keyboard.as_markup()
+
+
+def get_dialogue_text_keyboard():
+    """Клавиатура для текстового диалога"""
+    keyboard = InlineKeyboardBuilder()
+    keyboard.button(text="📤 Отправить", callback_data="dialogue_send_text")
+    keyboard.button(text="🔚 Завершить диалог", callback_data="dialogue_end")
+    keyboard.adjust(1)
+    return keyboard.as_markup()
+
+
+def get_results_keyboard():
+    """Клавиатура результатов диалога"""
+    keyboard = InlineKeyboardBuilder()
+    keyboard.button(text="🎮 Новая игра", callback_data="gamification_new_game")
+    keyboard.button(text="🏠 Главное меню", callback_data="main_menu")
+    keyboard.adjust(1)
+    return keyboard.as_markup()
+
+
+def get_lexical_submenu_keyboard():
+    """Подменю лексических упражнений"""
+    keyboard = InlineKeyboardBuilder()
+    keyboard.button(text="EN → RU перевод", callback_data="exercise_lexical_en_to_ru")
+    keyboard.button(text="RU → EN перевод", callback_data="exercise_lexical_ru_to_en")
+    keyboard.button(text="«Собери слово»", callback_data="exercise_word_build")
+    keyboard.button(text="🏠 Главное меню", callback_data="main_menu")
+    keyboard.adjust(1, 1, 1, 1)
+    return keyboard.as_markup()
+
+
+def get_practical_submenu_keyboard():
+    """Подменю практических упражнений"""
+    keyboard = InlineKeyboardBuilder()
+    keyboard.button(text="Глаголы", callback_data="exercise_verb_form")
+    keyboard.button(text="Тест", callback_data="exercise_mchoice")
+    keyboard.button(text="Пропущенное слово", callback_data="exercise_missing_word")
+    keyboard.button(text="Отрицательная форма", callback_data="exercise_negative")
+    keyboard.button(text="Вопросительная форма", callback_data="exercise_question")
+    keyboard.button(text="🏠 Главное меню", callback_data="main_menu")
+    keyboard.adjust(1, 1, 1, 1, 1, 1)
+    return keyboard.as_markup()
+
+
+def get_listening_submenu_keyboard():
+    """Подменю аудирования"""
+    keyboard = InlineKeyboardBuilder()
+    keyboard.button(text="Правда/Ложь", callback_data="exercise_listening_true_false")
+    keyboard.button(text="Тест на понимание", callback_data="exercise_listening_choice")
+    keyboard.button(text="Повторить фразу", callback_data="exercise_listening_phrases")
+    keyboard.button(text="🏠 Главное меню", callback_data="main_menu")
+    keyboard.adjust(1, 1, 1, 1)
+    return keyboard.as_markup()
+
+
+def get_writing_submenu_keyboard():
+    """Подменю письма"""
+    keyboard = InlineKeyboardBuilder()
+    keyboard.button(text="Составить предложение", callback_data="exercise_writing_sentences")
+    keyboard.button(text="Перевести предложение", callback_data="exercise_writing_translation")
+    keyboard.button(text="🏠 Главное меню", callback_data="main_menu")
+    keyboard.adjust(1, 1, 1)
     return keyboard.as_markup()

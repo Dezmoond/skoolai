@@ -94,3 +94,13 @@ class AuthStates(StatesGroup):
     # Состояния для авторизации
     LOGIN_EMAIL = State()
     LOGIN_PASSWORD = State()
+
+
+class GamificationStates(StatesGroup):
+    # Состояния для геймификации
+    GAMIFICATION_MENU = State()        # Меню выбора ролевой игры
+    GAMIFICATION_SCENARIO = State()    # Выбор сценария
+    GAMIFICATION_LEVEL = State()       # Выбор уровня CEFR
+    GAMIFICATION_CUSTOM_ROLES = State() # Кастомные роли
+    GAMIFICATION_DIALOGUE = State()    # Ведение диалога
+    GAMIFICATION_RESULTS = State()     # Результаты диалога
